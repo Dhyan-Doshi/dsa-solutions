@@ -1,0 +1,36 @@
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        if(s.length()!=t.length()){
+            return false;
+        }
+        // vector<char> arr(s.length());
+        // for(int i=0;i<s.length();i++){
+        //     arr[i]=s[i];
+        // }
+        // vector<char> arrr(t.length());
+        // for(int i=0;i<t.length();i++){
+        //     arrr[i]=t[i];
+        // }
+        // sort(arr.begin(),arr.end());
+        // sort(arrr.begin(),arrr.end());
+        // for(int k=0;k<s.length();k++){
+        //         if(arr[k]!=arrr[k]){
+        //             return false;
+        //     }
+        // }
+        // return true;
+
+        int freq[26]={0};
+        for(int i=0;i<s.length();i++){
+            freq[s[i]-'a']++;
+            freq[t[i]-'a']--;
+        }
+        for(int i=0;i<26;i++){
+            if(freq[i]!=0){
+                return false;
+            }
+        }
+        return true;
+    }
+};
